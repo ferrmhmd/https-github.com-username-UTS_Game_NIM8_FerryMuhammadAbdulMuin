@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://c8starcollect08"]
+
+[ext_resource type="Script" path="res://star.gd" id="1_stargd"]
+[ext_resource type="AudioStream" path="res://audio/star_pickup.wav" id="2_starwav"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gold"]
+albedo_color = Color(1, 0.84, 0.12, 1)
+metallic = 0.45
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.95, 0.72, 0.08, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="PrismMesh" id="PrismMesh_star"]
+material = SubResource("StandardMaterial3D_gold")
+size = Vector3(0.75, 0.75, 0.22)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pickup"]
+radius = 0.85
+
+[node name="Star" type="Node3D"]
+script = ExtResource("1_stargd")
+
+[node name="StarVisual" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="TriangleUp" type="MeshInstance3D" parent="StarVisual"]
+mesh = SubResource("PrismMesh_star")
+
+[node name="TriangleDown" type="MeshInstance3D" parent="StarVisual"]
+transform = Transform3D(-1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0, 1, 0, -0.14, 0)
+mesh = SubResource("PrismMesh_star")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_pickup")
+
+[node name="SFXPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_starwav")
+bus = &"SFX"

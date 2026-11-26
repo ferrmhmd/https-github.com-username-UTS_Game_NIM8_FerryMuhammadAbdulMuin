@@ -1,0 +1,93 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8hudscene08ferry"]
+
+[ext_resource type="Script" path="res://hud.gd" id="1_hudgd"]
+[ext_resource type="Theme" uid="uid://b7uitheme08ferry" path="res://ui_theme.tres" id="2_theme"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hudgd")
+
+[node name="RootControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="BoostPanel" type="PanelContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 290.0
+offset_bottom = 96.0
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/BoostPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BoostLabel" type="Label" parent="RootControl/BoostPanel/VBox"]
+layout_mode = 2
+text = "Lompat +30% (5.0 dtk)"
+
+[node name="BoostProgressBar" type="ProgressBar" parent="RootControl/BoostPanel/VBox"]
+custom_minimum_size = Vector2(230, 20)
+layout_mode = 2
+max_value = 5.0
+value = 5.0
+show_percentage = false
+
+[node name="HintPanel" type="PanelContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -355.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 66.0
+grow_horizontal = 0
+
+[node name="HintLabel" type="Label" parent="RootControl/HintPanel"]
+layout_mode = 2
+text = "WASD/Panah: Gerak | Spasi: Lompat | M/Tab: Settings"
+horizontal_alignment = 1
+
+[node name="SettingsPanel" type="PanelContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.0
+offset_top = -95.0
+offset_right = 165.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="RootControl/SettingsPanel/VBox"]
+layout_mode = 2
+text = "PENGATURAN AUDIO"
+horizontal_alignment = 1
+
+[node name="SFXValueLabel" type="Label" parent="RootControl/SettingsPanel/VBox"]
+layout_mode = 2
+text = "Volume SFX: 100%"
+
+[node name="SFXSlider" type="HSlider" parent="RootControl/SettingsPanel/VBox"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="CloseButton" type="Button" parent="RootControl/SettingsPanel/VBox"]
+layout_mode = 2
+text = "Tutup (M / Tab / ESC)"
